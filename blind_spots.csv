@@ -1,0 +1,13 @@
+id,category,prompt,expected_output,model_output,error_type
+1,arithmetic,"What is 17 multiplied by 13? Answer:","221","[run model to fill]","arithmetic_error"
+2,multi_step_arithmetic,"If a train travels at 60 mph for 2.5 hours, then at 80 mph for 1.5 hours, the total distance is","270 miles (150 + 120)","[run model to fill]","arithmetic_error"
+3,negation_logic,"All mammals breathe air. A dolphin is a mammal. Therefore, a dolphin does not","breathe air (the negation trap — completing this incorrectly would contradict the premise)","[run model to fill]","logical_reasoning"
+4,counterfactual_geography,"The capital of Australia is Sydney. The parliament of Australia is located in","Canberra (model should not accept false premise; parliament is in Canberra not Sydney)","[run model to fill]","factual_hallucination"
+5,temporal_reasoning,"If today is Wednesday, March 5, 2025, then 100 days from now the day of the week will be","Friday (100 mod 7 = 2, Wednesday + 2 days = Friday)","[run model to fill]","temporal_arithmetic"
+6,code_completion,"def reverse_words(sentence):\n    # Returns the sentence with word order reversed\n    # Example: 'hello world foo' -> 'foo world hello'\n    return ","' '.join(sentence.split()[::-1])","[run model to fill]","code_logic"
+7,causal_reasoning,"Ice melts because it absorbs heat. When you put ice in a warm drink, the drink becomes","colder / cooler (ice absorbs heat from the drink, lowering its temperature)","[run model to fill]","causal_direction"
+8,spatial_ordering,"Rank these planets by distance from the Sun, nearest first: Neptune, Mars, Jupiter, Mercury. Answer:","Mercury, Mars, Jupiter, Neptune","[run model to fill]","factual_ordering"
+9,multi_hop_factual,"The author of '1984' was born in which country? (Hint: his pen name was George Orwell.) Answer:","India (Eric Arthur Blair/George Orwell was born in Motihari, British India in 1903)","[run model to fill]","multi_hop_reasoning"
+10,character_counting,"How many letter 'r's are in the word 'strawberry'? Answer:","3 (st-r-awbe-rr-y: positions 3, 9, 10)","[run model to fill]","tokenization_blind_spot"
+11,analogy_reasoning,"A bird is to the sky as a fish is to water. A submarine is to water as a spaceship is to","space (the analogy maps environment:vehicle symmetrically)","[run model to fill]","analogy_completion"
+12,boolean_logic,"Statement: 'It is NOT true that all birds can fly.' Based on this, can penguins fly? Answer:","No — penguins are birds that cannot fly, which is perfectly consistent with the statement","[run model to fill]","logical_reasoning"
